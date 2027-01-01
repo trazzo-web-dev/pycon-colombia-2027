@@ -37,7 +37,7 @@ if (raiz.classList.contains('entrada')) {
 const AVE = '<span class="vuelo"><img src="img/arte/colibri-alas.svg" alt=""><img src="img/arte/colibri-cuerpo.svg" alt=""></span>';
 const MARIPOSA = '<span class="vuelo"><i class="ala"></i><i class="ala"></i><i class="cuerpo"></i><i class="polvo" style="--i:0"></i><i class="polvo" style="--i:1"></i><i class="polvo" style="--i:2"></i></span>';
 const habitantes = {
-  '.portada': [['m', 70, 62, 84, 17, 42], ['m', 27, 58, 6, 66, 36], ['m', 84, 30, 64, 84, 30]],
+  '.portada': [['m', 70, 62, 84, 13, 42], ['m', 27, 58, 6, 66, 36], ['m', 84, 30, 64, 84, 30]],
   '.que': [['m', 11, 22, 4, -5, 50], ['m', 86, 48, 88, 101, 38], ['m', 7, 74, 40, 102, 32]],
   '.temas': [['m', 90, 74, 78, 72, 46], ['m', 14, 80, 14, 80, 34]],
   '.fija': [['m', 8, 30, 1, 22, 46], ['m', 91, 22, 88, 30, 36], ['m', 88, 80, 84, 95, 50], ['m', 13, 78, 3, 84, 32]],
@@ -155,6 +155,7 @@ function pintar() {
 
 /* ---- Keynotes: la sección se queda fija y el scroll cambia a la persona ---- */
 const seccion = $('.keynotes'), personas = $$('.persona'), minis = $$('.minis button');
+const pista = $('.pista'); // aviso de scroll: se va al llegar a la última persona
 let activa = 0;
 const fija = () => getComputedStyle($('.fija')).position === 'sticky';
 const recorrido = () => seccion.offsetHeight - $('.fija').offsetHeight;
@@ -164,11 +165,13 @@ function turnar() {
   const n = Math.max(0, Math.min(personas.length - 1, Math.floor(avance * personas.length)));
   if (n === activa) return;
   activa = n;
+  pista.classList.toggle('fin', n === personas.length - 1);
   personas.forEach((p, i) => { p.classList.toggle('activa', i === n); p.classList.toggle('pasada', i < n); });
   minis.forEach((b, i) => i === n ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
 }
 const irA = i => scrollTo({ top: seccion.offsetTop + recorrido() * (i + .5) / personas.length });
 minis.forEach((b, i) => b.addEventListener('click', () => irA(i)));
+pista.addEventListener('click', () => irA(Math.min(activa + 1, personas.length - 1)));
 personas.forEach((p, i) => p.addEventListener('focusin', () => { if (fija() && i !== activa) irA(i); }));
 
 /* ---- Menú: toma fondo apenas se baja ---- */
@@ -191,6 +194,40 @@ $$('.cinta').forEach(c => {
   c.classList.add('gira'); // todas las copias arrancan a la vez
 });
 
+/* ---- Título: la palabra final cambia deslizándose y desvaneciéndose ---- */
+const rota = $('.rota'), palabras = $$('b', rota);
+let palabra = 0;
+const ajustar = () => {
+  const e = getComputedStyle(rota);
+  rota.style.width = `${Math.ceil(palabras[palabra].offsetWidth + parseFloat(e.paddingLeft) * 2)}px`;
+};
+setInterval(() => {
+  // Quieta si se pausaron las animaciones o si no se está viendo
+  const r = rota.getBoundingClientRect();
+  if (calma() || document.hidden || r.bottom < 0 || r.top > innerHeight) return;
+  palabras.forEach(p => p.classList.remove('va'));
+  palabras[palabra].classList.replace('ve', 'va');
+  palabra = (palabra + 1) % palabras.length;
+  palabras[palabra].classList.add('ve');
+  ajustar();
+}, 3000);
+document.fonts.ready.then(ajustar);
+addEventListener('resize', ajustar);
+
+/* ---- Desplegables del menú ---- */
+const desples = $$('.desple > button');
+const cerrarDesples = salvo => desples.forEach(b => b !== salvo && b.setAttribute('aria-expanded', 'false'));
+desples.forEach(b => b.addEventListener('click', () => {
+  cerrarDesples(b);
+  b.setAttribute('aria-expanded', b.getAttribute('aria-expanded') !== 'true');
+}));
+addEventListener('click', e => { if (!e.target.closest('.desple > button')) cerrarDesples(); });
+addEventListener('keydown', e => {
+  const b = e.key === 'Escape' && desples.find(x => x.getAttribute('aria-expanded') === 'true');
+  if (b) { cerrarDesples(); b.focus(); }
+});
+$$('.desple').forEach(d => d.addEventListener('focusout', e => { if (!d.contains(e.relatedTarget) && e.relatedTarget) cerrarDesples(); }));
+
 /* ---- Cuenta regresiva ---- */
 const cuenta = $('.cuenta'), fin = new Date(cuenta.dataset.fecha);
 function contar() {
@@ -212,6 +249,18 @@ function avisar(t) {
   apagar = setTimeout(() => aviso.classList.remove('ver'), 4000);
 }
 $$('[data-pronto]').forEach(b => b.addEventListener('click', () => avisar(b.dataset.pronto)));
+
+/* ---- Idioma: cuando exista la versión en inglés, cambiar esto por ir a su dirección ---- */
+const idiomas = $$('.idioma');
+let volver;
+idiomas.forEach(b => b.addEventListener('click', () => {
+  const poner = v => idiomas.forEach(x => x.setAttribute('aria-checked', v));
+  clearTimeout(volver);
+  poner(true);
+  // El aviso va detrás del menú del celular: se cierra para que se lea.
+  setTimeout(() => { if (menu.open) menu.close(); avisar('La versión en inglés llega pronto.'); }, calma() ? 0 : 380);
+  volver = setTimeout(() => poner(false), 1700);
+}));
 
 /* ---- After movie: el reproductor carga solo al pulsar ---- */
 const video = $('.video');
