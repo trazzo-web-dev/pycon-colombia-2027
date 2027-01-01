@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PyCon Colombia 2027 · 2, 3 y 4 de julio, Medellín</title>
+<meta name="description" content="La conferencia anual de la comunidad Python de Colombia. 2, 3 y 4 de julio de 2027 en la Universidad EAFIT, Medellín.">
+<meta name="robots" content="noindex"><!-- quitar al publicar: todavía hay contenido de ejemplo de 2026 -->
+<meta name="theme-color" content="#0B1036">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Figtree:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="estilos.css">
+<link rel="preload" as="image" href="img/arte/luna.svg">
+<script>
+/* Decide antes de pintar si hay entrada animada. Sin JS, la página se ve completa. */
+(function (r) {
+  r.classList.add('js');
+  var calma = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  try { calma = calma || localStorage.getItem('pycon-calma') === '1'; } catch (e) {}
+  if (calma) r.classList.add('calma');
+  else if (!location.hash && scrollY < 50) r.classList.add('entrada');
+})(document.documentElement);
+</script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<nav class="nav ui" aria-label="Principal">
+  <a class="marca" href="#" aria-label="PyCon Colombia, inicio"><svg class="" width="227" height="63" viewBox="0 0 719 200"><g transform="translate(6 6) scale(2.2)"><path d="M32 3C21.5 3 16 6.4 16 12.5V19.8H32V23H10.5C4.6 23 1 27.6 1 36.5S4.6 50 10.5 50H12.8V42.6A12.2 12.2 0 0 1 25 30.4H39A9 9 0 0 0 48 21.4V12.5C48 6.4 42.5 3 32 3Z" fill="#00DCC8"/><path d="M32 3C21.5 3 16 6.4 16 12.5V19.8H32V23H10.5C4.6 23 1 27.6 1 36.5S4.6 50 10.5 50H12.8V42.6A12.2 12.2 0 0 1 25 30.4H39A9 9 0 0 0 48 21.4V12.5C48 6.4 42.5 3 32 3Z" fill="#FFC629" transform="rotate(180 32 32)"/><circle cx="24" cy="11.5" r="2.8" fill="#FFFDF7"/><circle cx="40" cy="52.5" r="2.8" fill="#FFFDF7"/></g><path fill="#FFFFFF" d="M228.35 94.3H213.8V130H184.4V24.25H228.35Q241.1 24.25 250.02 28.75Q258.95 33.25 263.45 41.2Q267.95 49.15 267.95 59.5Q267.95 69.1 263.52 76.97Q259.1 84.85 250.18 89.58Q241.25 94.3 228.35 94.3ZM237.95 59.5Q237.95 47.95 225.5 47.95H213.8V70.9H225.5Q237.95 70.9 237.95 59.5ZM372.95 24.25 335.75 96.4V130H306.2V96.4L269 24.25H302.6L321.2 65.05L339.8 24.25ZM428 23.2Q447.8 23.2 461.3 33.78Q474.8 44.35 478.7 62.5H447.05Q444.2 56.5 439.17 53.35Q434.15 50.2 427.55 50.2Q417.35 50.2 411.27 57.48Q405.2 64.75 405.2 76.9Q405.2 89.2 411.27 96.47Q417.35 103.75 427.55 103.75Q434.15 103.75 439.17 100.6Q444.2 97.45 447.05 91.45H478.7Q474.8 109.6 461.3 120.17Q447.8 130.75 428 130.75Q412.4 130.75 400.4 123.92Q388.4 117.1 381.88 104.88Q375.35 92.65 375.35 76.9Q375.35 61.3 381.88 49.08Q388.4 36.85 400.4 30.03Q412.4 23.2 428 23.2ZM486.05 76.75Q486.05 61.15 493.32 48.78Q500.6 36.4 513.05 29.5Q525.5 22.6 540.35 22.6Q555.35 22.6 567.72 29.5Q580.1 36.4 587.3 48.78Q594.5 61.15 594.5 76.75Q594.5 92.35 587.3 104.72Q580.1 117.1 567.65 124.08Q555.2 131.05 540.35 131.05Q525.5 131.05 513.05 124.08Q500.6 117.1 493.32 104.72Q486.05 92.35 486.05 76.75ZM564.65 76.75Q564.65 64.15 558.12 56.88Q551.6 49.6 540.35 49.6Q528.95 49.6 522.5 56.88Q516.05 64.15 516.05 76.75Q516.05 89.2 522.5 96.47Q528.95 103.75 540.35 103.75Q551.6 103.75 558.12 96.4Q564.65 89.05 564.65 76.75ZM702.65 130H673.25L634.1 70.9V130H604.7V24.25H634.1L673.25 84.1V24.25H702.65Z"/></svg></a>
+  <div class="enlaces"><a href="#dias">Agenda</a><a href="#oradores">Oradores</a><a href="#sede">Sede</a><a href="#becas">Becas</a></div>
+  <button class="idioma" type="button" data-pronto="La versión en inglés llega pronto." aria-label="Cambiar idioma a inglés">ES / EN</button>
+  <a class="btn entradas" href="#entradas">Entradas</a>
+  <button class="btn abrir" type="button" aria-haspopup="dialog">Menú</button>
+</nav>
+
+<main>
+<div class="escena uno">
+  <div class="arte" aria-hidden="true">
+    <div class="cielo"></div>
+    <div class="capa estrellas" style="--x:241;--y:89;--w:1439;--h:485" data-p="0.34"><img src="img/arte/estrellas.svg" alt="" width="1439" height="485" decoding="async"></div>
+    <div class="capa luna" style="--x:831;--y:-4;--w:788;--h:788" data-p="0.3"><img src="img/arte/luna.svg" alt="" width="788" height="788" decoding="async"></div>
+    <div class="capa nube a" style="--x:1360;--y:210;--w:340;--h:84" data-p="0.26"><img src="img/arte/nube-1.svg" alt="" width="340" height="84" decoding="async"></div>
+    <div class="capa nube b" style="--x:749;--y:417;--w:365;--h:92" data-p="0.22"><img src="img/arte/nube-2.svg" alt="" width="365" height="92" decoding="async"></div>
+    <div class="capa nube a" style="--x:1227;--y:451;--w:406;--h:99" data-p="0.24"><img src="img/arte/nube-3.svg" alt="" width="406" height="99" decoding="async"></div>
+    <div class="capa nube b" style="--x:187;--y:466;--w:406;--h:99" data-p="0.2"><img src="img/arte/nube-4.svg" alt="" width="406" height="99" decoding="async"></div>
+    <div class="capa" style="--x:196;--y:500;--w:1736;--h:494" data-p="0.17"><img src="img/arte/cordillera-lejana.svg" alt="" width="1736" height="494" decoding="async"></div>
+    <div class="capa" style="--x:196;--y:576;--w:1724;--h:479" data-p="0.11"><img src="img/arte/cordillera-media.svg" alt="" width="1724" height="479" decoding="async"></div>
+    <div class="capa" style="--x:196;--y:583;--w:1718;--h:611" data-p="0.06"><img src="img/arte/loma.svg" alt="" width="1718" height="611" decoding="async"></div>
+    <div class="capa" style="--x:196;--y:909;--w:1688;--h:685"><img src="img/arte/ladera.svg" alt="" width="1688" height="685" decoding="async"></div>
+    <div class="capa" style="--x:196;--y:1069;--w:1688;--h:2108"><img src="img/arte/suelo-1.svg" alt="" width="1688" height="2108" decoding="async"></div>
+    <div class="capa" style="--x:82;--y:1268;--w:1745;--h:281" data-p="-0.04"><img src="img/arte/plantas-pueblo.svg" alt="" width="1745" height="281" decoding="async"></div>
+    <div class="capa" style="--x:91;--y:1670;--w:1727;--h:291" data-p="-0.05"><img src="img/arte/plantas-selva-1.svg" alt="" width="1727" height="291" decoding="async"></div>
+    <div class="capa guayacan" style="--x:1300;--y:394;--w:749;--h:830" data-p="-0.03"><img src="img/arte/guayacan-derecho.svg" alt="" width="749" height="830" decoding="async"></div>
+    <div class="capa petalos" style="--x:840;--y:551;--w:788;--h:789" data-p="-0.12"><img src="img/arte/petalos-al-viento.svg" alt="" width="788" height="789" decoding="async"></div>
+    <div class="capa colibri" style="--x:917;--y:523;--w:219;--h:199" data-p="-0.07"><img src="img/arte/colibri.svg" alt="" width="219" height="199" decoding="async"></div>
+    <div class="capa" style="--x:177.89;--y:884.53;--w:1644;--h:3645"><img src="img/arte/serpiente.webp" alt="" width="1644" height="3645" decoding="async"></div>
+    <div class="noche"></div>
+    <div class="velo"></div>
+  </div>
+
+  <header class="portada">
+    <h1 class="ui"><span class="oculto">PyCon Colombia 2027</span><svg aria-hidden="true" class="" width="721" height="200" viewBox="-16 0 721 200"><g transform="translate(-15.6 4) scale(2.64)"><path d="M32 3C21.5 3 16 6.4 16 12.5V19.8H32V23H10.5C4.6 23 1 27.6 1 36.5S4.6 50 10.5 50H12.8V42.6A12.2 12.2 0 0 1 25 30.4H39A9 9 0 0 0 48 21.4V12.5C48 6.4 42.5 3 32 3Z" fill="#00DCC8"/><path d="M32 3C21.5 3 16 6.4 16 12.5V19.8H32V23H10.5C4.6 23 1 27.6 1 36.5S4.6 50 10.5 50H12.8V42.6A12.2 12.2 0 0 1 25 30.4H39A9 9 0 0 0 48 21.4V12.5C48 6.4 42.5 3 32 3Z" fill="#FFC629" transform="rotate(180 32 32)"/><circle cx="24" cy="11.5" r="2.8" fill="#FFFDF7"/><circle cx="40" cy="52.5" r="2.8" fill="#FFFDF7"/></g><path fill="#FFFFFF" d="M228.35 94.3H213.8V130H184.4V24.25H228.35Q241.1 24.25 250.02 28.75Q258.95 33.25 263.45 41.2Q267.95 49.15 267.95 59.5Q267.95 69.1 263.52 76.97Q259.1 84.85 250.18 89.58Q241.25 94.3 228.35 94.3ZM237.95 59.5Q237.95 47.95 225.5 47.95H213.8V70.9H225.5Q237.95 70.9 237.95 59.5ZM372.95 24.25 335.75 96.4V130H306.2V96.4L269 24.25H302.6L321.2 65.05L339.8 24.25ZM428 23.2Q447.8 23.2 461.3 33.78Q474.8 44.35 478.7 62.5H447.05Q444.2 56.5 439.17 53.35Q434.15 50.2 427.55 50.2Q417.35 50.2 411.27 57.48Q405.2 64.75 405.2 76.9Q405.2 89.2 411.27 96.47Q417.35 103.75 427.55 103.75Q434.15 103.75 439.17 100.6Q444.2 97.45 447.05 91.45H478.7Q474.8 109.6 461.3 120.17Q447.8 130.75 428 130.75Q412.4 130.75 400.4 123.92Q388.4 117.1 381.88 104.88Q375.35 92.65 375.35 76.9Q375.35 61.3 381.88 49.08Q388.4 36.85 400.4 30.03Q412.4 23.2 428 23.2ZM486.05 76.75Q486.05 61.15 493.32 48.78Q500.6 36.4 513.05 29.5Q525.5 22.6 540.35 22.6Q555.35 22.6 567.72 29.5Q580.1 36.4 587.3 48.78Q594.5 61.15 594.5 76.75Q594.5 92.35 587.3 104.72Q580.1 117.1 567.65 124.08Q555.2 131.05 540.35 131.05Q525.5 131.05 513.05 124.08Q500.6 117.1 493.32 104.72Q486.05 92.35 486.05 76.75ZM564.65 76.75Q564.65 64.15 558.12 56.88Q551.6 49.6 540.35 49.6Q528.95 49.6 522.5 56.88Q516.05 64.15 516.05 76.75Q516.05 89.2 522.5 96.47Q528.95 103.75 540.35 103.75Q551.6 103.75 558.12 96.4Q564.65 89.05 564.65 76.75ZM702.65 130H673.25L634.1 70.9V130H604.7V24.25H634.1L673.25 84.1V24.25H702.65Z"/><defs><filter id="shlogo" x="160" y="115" width="570" height="80" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/><feOffset dy="4"/><feGaussianBlur stdDeviation="2"/><feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.25 0"/><feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow"/><feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow" result="shape"/></filter></defs><g filter="url(#shlogo)"><g transform="translate(-81.16 -106.71) scale(1.45)"><path fill="#FFC629" d="M191.43 166.79Q194.94 166.79 197.58 168.59Q200.22 170.39 201.27 173.57H196.44Q195.72 172.07 194.41 171.32Q193.11 170.57 191.4 170.57Q189.57 170.57 188.14 171.43Q186.72 172.28 185.92 173.84Q185.13 175.4 185.13 177.5Q185.13 179.57 185.92 181.14Q186.72 182.72 188.14 183.57Q189.57 184.43 191.4 184.43Q193.11 184.43 194.41 183.67Q195.72 182.9 196.44 181.4H201.27Q200.22 184.61 197.59 186.4Q194.97 188.18 191.43 188.18Q188.43 188.18 186.01 186.81Q183.6 185.45 182.2 183.02Q180.81 180.59 180.81 177.5Q180.81 174.41 182.2 171.97Q183.6 169.52 186.01 168.16Q188.43 166.79 191.43 166.79ZM214.65 177.47Q214.65 174.41 216.09 171.97Q217.53 169.52 219.99 168.14Q222.45 166.76 225.39 166.76Q228.36 166.76 230.8 168.14Q233.25 169.52 234.67 171.97Q236.1 174.41 236.1 177.47Q236.1 180.56 234.67 183Q233.25 185.45 230.79 186.83Q228.33 188.21 225.39 188.21Q222.45 188.21 219.99 186.83Q217.53 185.45 216.09 183Q214.65 180.56 214.65 177.47ZM231.78 177.47Q231.78 175.37 230.97 173.8Q230.16 172.22 228.72 171.38Q227.28 170.54 225.39 170.54Q223.5 170.54 222.04 171.38Q220.59 172.22 219.78 173.8Q218.97 175.37 218.97 177.47Q218.97 179.57 219.78 181.16Q220.59 182.75 222.04 183.61Q223.5 184.46 225.39 184.46Q227.28 184.46 228.72 183.61Q230.16 182.75 230.97 181.16Q231.78 179.57 231.78 177.47ZM254.22 184.67H261.12V188H250.02V167.06H254.22ZM273.57 177.47Q273.57 174.41 275.01 171.97Q276.45 169.52 278.91 168.14Q281.37 166.76 284.31 166.76Q287.28 166.76 289.72 168.14Q292.17 169.52 293.59 171.97Q295.02 174.41 295.02 177.47Q295.02 180.56 293.59 183Q292.17 185.45 289.71 186.83Q287.25 188.21 284.31 188.21Q281.37 188.21 278.91 186.83Q276.45 185.45 275.01 183Q273.57 180.56 273.57 177.47ZM290.7 177.47Q290.7 175.37 289.89 173.8Q289.08 172.22 287.64 171.38Q286.2 170.54 284.31 170.54Q282.42 170.54 280.96 171.38Q279.51 172.22 278.7 173.8Q277.89 175.37 277.89 177.47Q277.89 179.57 278.7 181.16Q279.51 182.75 280.96 183.61Q282.42 184.46 284.31 184.46Q286.2 184.46 287.64 183.61Q289.08 182.75 289.89 181.16Q290.7 179.57 290.7 177.47ZM331.77 167.06V188H327.57V174.38L321.96 188H318.78L313.14 174.38V188H308.94V167.06H313.71L320.37 182.63L327.03 167.06ZM362.64 182.33Q362.64 184.01 361.81 185.28Q360.99 186.56 359.43 187.28Q357.87 188 355.74 188H346.71V167.06H355.35Q357.48 167.06 359.02 167.75Q360.57 168.44 361.37 169.67Q362.16 170.9 362.16 172.46Q362.16 174.29 361.18 175.52Q360.21 176.75 358.59 177.26Q360.36 177.59 361.5 179.03Q362.64 180.47 362.64 182.33ZM350.91 175.7H354.75Q356.25 175.7 357.06 175.02Q357.87 174.35 357.87 173.09Q357.87 171.83 357.06 171.14Q356.25 170.45 354.75 170.45H350.91ZM358.38 181.82Q358.38 180.47 357.48 179.7Q356.58 178.94 355.05 178.94H350.91V184.58H355.14Q356.67 184.58 357.52 183.86Q358.38 183.14 358.38 181.82ZM381 167.06V188H376.8V167.06ZM408.78 184.01H400.44L399.06 188H394.65L402.18 167.03H407.07L414.6 188H410.16ZM407.64 180.65 404.61 171.89 401.58 180.65ZM447.49 172.61Q447.49 171.65 447.05 171.11Q446.62 170.57 445.78 170.57Q444.91 170.57 444.43 171.31Q443.95 172.04 443.98 173.45H438.28Q438.37 170.78 439.45 169.03Q440.53 167.27 442.27 166.44Q444.01 165.62 446.14 165.62Q449.83 165.62 451.63 167.45Q453.43 169.28 453.43 172.19Q453.43 175.31 451.34 178.04Q449.26 180.77 446.14 182.93H453.64V187.7H438.34V183.29Q441.25 181.01 443.11 179.36Q444.97 177.71 446.23 175.95Q447.49 174.2 447.49 172.61ZM475.09 165.62Q479.59 165.62 481.7 168.59Q483.82 171.56 483.82 176.72Q483.82 181.94 481.72 184.91Q479.62 187.88 475.09 187.88Q470.56 187.88 468.47 184.91Q466.39 181.94 466.39 176.72Q466.39 171.56 468.49 168.59Q470.59 165.62 475.09 165.62ZM475.09 171.17Q473.32 171.17 472.75 172.6Q472.18 174.02 472.18 176.72Q472.18 179.48 472.73 180.91Q473.29 182.33 475.09 182.33Q476.89 182.33 477.44 180.91Q478 179.48 478 176.72Q478 174.02 477.43 172.6Q476.86 171.17 475.09 171.17ZM505.87 172.61Q505.87 171.65 505.43 171.11Q505 170.57 504.16 170.57Q503.29 170.57 502.81 171.31Q502.33 172.04 502.36 173.45H496.66Q496.75 170.78 497.83 169.03Q498.91 167.27 500.65 166.44Q502.39 165.62 504.52 165.62Q508.21 165.62 510.01 167.45Q511.81 169.28 511.81 172.19Q511.81 175.31 509.72 178.04Q507.64 180.77 504.52 182.93H512.02V187.7H496.72V183.29Q499.63 181.01 501.49 179.36Q503.35 177.71 504.61 175.95Q505.87 174.2 505.87 172.61ZM538.81 170.45 531.61 188H525.58L532.84 171.14H524.29V166.1H538.81Z"/></g></g></svg></h1>
+    <p class="fecha ui">2, 3 y 4 de julio <span class="punto">·</span> <span>Universidad EAFIT, Medellín</span></p>
+    <div class="acciones ui"><a class="btn" href="#entradas">Comprar entradas</a><a class="btn linea" href="#dias">Ver agenda</a></div>
+  </header>
+
+  <section id="contenido" tabindex="-1" class="caja que ui" aria-labelledby="t-que">
+    <h2 id="t-que">¿Listo para sumergirte en el mundo de Python?</h2>
+    <p class="intro">PyCon Colombia es la conferencia anual de la comunidad Python del país. Tres días para explorar, aprender y conectar con quienes trabajan con Python o apenas empiezan.</p>
+    <div class="cuenta" role="timer" aria-live="off" data-fecha="2027-07-02T00:00:00-05:00">
+      <p>Faltan para el 2 de julio</p>
+      <div><span><b data-u="d">–</b>días</span><span><b data-u="h">–</b>horas</span><span><b data-u="m">–</b>min</span><span><b data-u="s">–</b>seg</span></div>
+    </div>
+    <ol class="dias" id="dias">
+      <li><b>2</b><span><strong>Viernes</strong>Talleres</span></li>
+      <li><b>3</b><span><strong>Sábado</strong>Charlas</span></li>
+      <li><b>4</b><span><strong>Domingo</strong>Charlas y cierre</span></li>
+    </ol>
+  </section>
+
+  <section class="temas ui" aria-label="Temas de la conferencia">
+    <div class="cinta" style="--t:70s"><ul><li>Ciencia de datos</li><li>Computación científica</li><li>Inteligencia artificial</li><li>Visión por computador</li><li>Python core</li><li>Machine Learning</li><li>Videojuegos</li><li>Comunidad</li><li>DevOps</li><li>MCP</li><li>Arquitectura limpia</li><li>Deep Learning</li></ul></div>
+    <div class="cinta inversa" style="--t:80s"><ul><li>Ciberseguridad</li><li>Cultura de código abierto</li><li>IA generativa</li><li>LLMs</li><li>Agentes de IA</li><li>MLOps</li><li>Computación en la nube</li><li>Contenedores</li><li>Testing</li><li>Rendimiento</li><li>Bioinformática</li><li>Robótica</li><li>Educación</li></ul></div>
+  </section>
+</div>
+
+<section class="keynotes" id="oradores" aria-labelledby="t-key">
+  <svg class="ola arriba" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60V34C180 4 330 2 560 22S980 58 1180 34S1390 8 1440 20V60Z"/></svg>
+  <div class="fija">
+    <h2 id="t-key">Oradores principales</h2>
+    <p class="sub">Conoce las voces que dan forma a PyCon Colombia 2027.</p>
+    <div class="escenario">
+      <div class="personas">
+        <article class="persona activa">
+          <img src="img/fotos/keynote-1.webp" alt="Tereza Iofciu" width="700" height="800" loading="lazy">
+          <div><h3>Tereza Iofciu</h3><p class="rol">Experta en datos e IA, coach de liderazgo y Fellow de la PSF</p><p class="bio">Lleva más de 15 años liderando equipos de datos y producto. Hoy acompaña a profesionales a adaptarse a la era de la IA y es voluntaria de la comunidad Python en Alemania.</p><a href="https://2026.pycon.co/keynotes/tereza-iofciu/">Ver su perfil<span class="oculto"> (Tereza Iofciu)</span></a></div>
+        </article>
+        <article class="persona">
+          <img src="img/fotos/keynote-2.webp" alt="Anna Pristoupilova" width="700" height="800" loading="lazy">
+          <div><h3>Anna Pristoupilova</h3><p class="rol">Bioinformática e investigadora</p><p class="bio">Analiza el genoma para entender enfermedades genéticas raras. Su tesis doctoral recibió el Premio Bolzano y ha participado en más de 25 publicaciones.</p><a href="https://2026.pycon.co/keynotes/anna-pristoupilova/">Ver su perfil<span class="oculto"> (Anna Pristoupilova)</span></a></div>
+        </article>
+        <article class="persona">
+          <img src="img/fotos/keynote-3.webp" alt="Malvika Sharan" width="700" height="800" loading="lazy">
+          <div><h3>Malvika Sharan</h3><p class="rol">Senior Director of Data Science, St. Jude</p><p class="bio">Trabaja por una ciencia abierta hecha en comunidad. Cofundó Open Life Science y contribuye a The Turing Way.</p><a href="https://2026.pycon.co/keynotes/malvika-sharan/">Ver su perfil<span class="oculto"> (Malvika Sharan)</span></a></div>
+        </article>
+        <article class="persona">
+          <img src="img/fotos/keynote-4.webp" alt="Dr. Kari L. Jordan" width="700" height="800" loading="lazy">
+          <div><h3>Dr. Kari L. Jordan</h3><p class="rol">Dirección ejecutiva de The Carpentries</p><p class="bio">Impulsa la enseñanza de datos en todo el mundo. Tiene un doctorado en Educación en Ingeniería y promueve la diversidad y la inclusión en la tecnología.</p><a href="https://2026.pycon.co/keynotes/kari-l-jordan/">Ver su perfil<span class="oculto"> (Dr. Kari L. Jordan)</span></a></div>
+        </article>
+        <article class="persona">
+          <img src="img/fotos/keynote-5.webp" alt="Irit Katriel" width="700" height="800" loading="lazy">
+          <div><h3>Irit Katriel</h3><p class="rol">Core developer de CPython</p><p class="bio">Suma más de dos décadas en software. Implementó los grupos de excepciones y except* en Python, y ayudó a reorganizar el compilador de CPython.</p><a href="https://2026.pycon.co/keynotes/irit-katriel/">Ver su perfil<span class="oculto"> (Irit Katriel)</span></a></div>
+        </article>
+        <article class="persona">
+          <img src="img/fotos/keynote-6.webp" alt="Luciano Ramalho" width="700" height="800" loading="lazy">
+          <div><h3>Luciano Ramalho</h3><p class="rol">Autor de Fluent Python y Fellow de la PSF</p><p class="bio">Lleva décadas enseñando, escribiendo y hablando sobre Python. Su libro es una referencia para escribir código claro y expresivo.</p><a href="https://2026.pycon.co/keynotes/luciano-ramalho/">Ver su perfil<span class="oculto"> (Luciano Ramalho)</span></a></div>
+        </article>
+      </div>
+      <div class="minis" role="group" aria-label="Elegir keynote"><button type="button" aria-label="Tereza Iofciu" aria-current='true'><img src="img/fotos/keynote-1-mini.webp" alt="" width="56" height="56" loading="lazy"></button><button type="button" aria-label="Anna Pristoupilova"><img src="img/fotos/keynote-2-mini.webp" alt="" width="56" height="56" loading="lazy"></button><button type="button" aria-label="Malvika Sharan"><img src="img/fotos/keynote-3-mini.webp" alt="" width="56" height="56" loading="lazy"></button><button type="button" aria-label="Dr. Kari L. Jordan"><img src="img/fotos/keynote-4-mini.webp" alt="" width="56" height="56" loading="lazy"></button><button type="button" aria-label="Irit Katriel"><img src="img/fotos/keynote-5-mini.webp" alt="" width="56" height="56" loading="lazy"></button><button type="button" aria-label="Luciano Ramalho"><img src="img/fotos/keynote-6-mini.webp" alt="" width="56" height="56" loading="lazy"></button></div>
+    </div>
+  </div>
+  <svg class="ola abajo" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60V34C180 4 330 2 560 22S980 58 1180 34S1390 8 1440 20V60Z"/></svg>
+</section>
+
+<div class="escena dos">
+  <div class="arte" aria-hidden="true">
+    <div class="capa" style="--x:196;--y:909;--w:1688;--h:4145"><img src="img/arte/suelo-2.svg" alt="" width="1688" height="4145" loading="lazy" decoding="async"></div>
+    <div class="capa" style="--x:91;--y:1670;--w:1727;--h:291" data-p="-0.07"><img src="img/arte/plantas-selva-1.svg" alt="" width="1727" height="291" loading="lazy" decoding="async"></div>
+    <div class="capa" style="--x:52;--y:2067;--w:1848;--h:347" data-p="-0.05"><img src="img/arte/plantas-selva-2.svg" alt="" width="1848" height="347" loading="lazy" decoding="async"></div>
+    <div class="capa" style="--x:80;--y:2486;--w:1871;--h:415" data-p="-0.07"><img src="img/arte/plantas-selva-3.svg" alt="" width="1871" height="415" loading="lazy" decoding="async"></div>
+    <div class="capa" style="--x:-4;--y:3038;--w:1880;--h:332" data-p="-0.05"><img src="img/arte/plantas-selva-4.svg" alt="" width="1880" height="332" loading="lazy" decoding="async"></div>
+    <div class="capa" style="--x:46;--y:3571;--w:1836;--h:324" data-p="-0.07"><img src="img/arte/plantas-selva-5.svg" alt="" width="1836" height="324" loading="lazy" decoding="async"></div>
+    <div class="capa" style="--x:763;--y:1516;--w:643;--h:2948" data-p="-0.1"><img src="img/arte/mariposas-morpho.svg" alt="" width="643" height="2948" loading="lazy" decoding="async"></div>
+    <div class="capa luces" style="--x:255;--y:1787;--w:1407;--h:3001" data-p="0.06"><img src="img/arte/luciernagas.svg" alt="" width="1407" height="3001" loading="lazy" decoding="async"></div>
+    <div class="capa colibri solo-movil" style="--x:1128;--y:1880;--w:192;--h:178" data-p="-0.09"><img src="img/arte/colibri-selva.svg" alt="" width="192" height="178" loading="lazy" decoding="async"></div>
+    <div class="capa" style="--x:177.89;--y:884.53;--w:1644;--h:3645"><img src="img/arte/serpiente.webp" alt="" width="1644" height="3645" loading="lazy" decoding="async"></div>
+  </div>
+
+  <section class="speakers halo" id="speakers" aria-labelledby="t-spk">
+    <h2 id="t-spk">Conoce las voces detrás de las charlas</h2>
+    <p class="sub">Descubre a los expertos que compartirán conocimiento, experiencia e inspiración.</p>
+    <div class="cinta fotos" style="--t:60s" aria-hidden="true"><ul><li><img src="img/fotos/ana-maria-lopez-moreno.webp" alt="" width="176" height="176" loading="lazy"></li><li><img src="img/fotos/brayan-echenique-ardila.webp" alt="" width="176" height="176" loading="lazy"></li><li><img src="img/fotos/juliana-suarez-avila.webp" alt="" width="176" height="176" loading="lazy"></li><li><img src="img/fotos/mateo-rios-querubin.webp" alt="" width="176" height="176" loading="lazy"></li><li><img src="img/fotos/marcela-hoyos-cano.webp" alt="" width="176" height="176" loading="lazy"></li><li><img src="img/fotos/nicolas-danies.webp" alt="" width="176" height="176" loading="lazy"></li><li><img src="img/fotos/elbano-mibelli.webp" alt="" width="176" height="176" loading="lazy"></li><li><img src="img/fotos/gerardo-vilcamiza-espinoza.webp" alt="" width="176" height="176" loading="lazy"></li><li><img src="img/fotos/carlos-andres-osorio-alcalde.webp" alt="" width="176" height="176" loading="lazy"></li><li><img src="img/fotos/sankalp-gilda.webp" alt="" width="176" height="176" loading="lazy"></li><li><img src="img/fotos/cristhian-jesid-garcia-solarte.webp" alt="" width="176" height="176" loading="lazy"></li></ul></div>
+    <a class="btn" href="https://2026.pycon.co/speakers/">Ver todos los speakers</a>
+  </section>
+
+  <section class="sede" id="sede" aria-labelledby="t-sede">
+    <h2 id="t-sede">Sede</h2>
+    <div class="caja">
+      <div><h3>Universidad EAFIT, Medellín</h3><p>Nos encontramos el 2, 3 y 4 de julio de 2027.</p><ul class="lista"><li><svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="10" stroke="#18C7B8" stroke-width="1.6"/><path d="M6.5 11.5l3 3 6-6.5" stroke="#FFC629" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Carrera 49 #7 Sur-50, Medellín</span></li><li><svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="10" stroke="#18C7B8" stroke-width="1.6"/><path d="M6.5 11.5l3 3 6-6.5" stroke="#FFC629" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Metro Aguacatala, línea A</span></li></ul><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Universidad+EAFIT+Medell%C3%ADn">Cómo llegar</a></div>
+      <div class="mapa"><svg aria-hidden="true" preserveAspectRatio="xMidYMid slice" class="" width="520" height="360" viewBox="0 0 520 360"><rect width="520" height="360" fill="#1B2068"/><path d="M0 0H120L90 360H0Z" fill="#0E4A45"/><rect x="330" y="50" width="130" height="110" fill="#0E4A45"/><rect x="290" y="215" width="150" height="100" fill="#46267A"/><path d="M190 -10C150 80 200 150 165 230S150 320 165 370" stroke="#18C7B8" stroke-width="24" fill="none"/><path d="M265 -10C245 100 275 220 240 370M-10 110C150 80 330 130 530 90M-10 260C150 230 330 290 530 250M490 -10L470 370" stroke="#FFF3DC" stroke-opacity=".35" stroke-width="5" fill="none"/><circle cx="375" cy="180" r="50" fill="#FFC629" fill-opacity=".22"/><path d="M375 205c-20-26-27-36-27-49a27 27 0 0 1 54 0c0 13-7 23-27 49Z" fill="#FFC629"/><circle cx="375" cy="156" r="10" fill="#0B1036"/><text x="375" y="229" text-anchor="middle" font-family="Caprasimo" font-size="17" fill="#FFF3DC">EAFIT</text></svg></div>
+    </div>
+  </section>
+
+  <section class="compra halo" id="entradas" aria-labelledby="t-ent">
+    <h2 id="t-ent">Compra tus entradas</h2>
+    <p class="sub">para PyCon Colombia 2027</p>
+    <div class="rejilla">
+      <div class="caja general"><div><p class="tipo">Entrada general</p><h3>Precio por anunciar</h3><p>Una entrada para los tres días.</p><a class="btn" href="#boletin">Avísame cuando abran</a></div><ul class="lista"><li><svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="10" stroke="#18C7B8" stroke-width="1.6"/><path d="M6.5 11.5l3 3 6-6.5" stroke="#FFC629" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Acceso a los tres días</span></li><li><svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="10" stroke="#18C7B8" stroke-width="1.6"/><path d="M6.5 11.5l3 3 6-6.5" stroke="#FFC629" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Charlas, talleres y keynotes</span></li><li><svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="10" stroke="#18C7B8" stroke-width="1.6"/><path d="M6.5 11.5l3 3 6-6.5" stroke="#FFC629" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Comunidad Python de todo el país</span></li></ul></div>
+      <div class="caja" id="becas"><h3>Becas</h3><p>Que el dinero no sea la razón para no venir.</p><button class="btn linea chico" type="button" data-pronto="La información de becas llega pronto.">Conocer las becas</button></div>
+      <div class="caja"><h3>Charlas</h3><p>Si es tu primera charla, te acompañamos.</p><button class="btn linea chico" type="button" data-pronto="La convocatoria de charlas abre pronto.">Proponer una charla</button></div>
+    </div>
+  </section>
+</div>
+
+<section class="patrocinadores" id="patrocinadores" aria-labelledby="t-pat">
+  <svg class="ola arriba" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60V34C180 4 330 2 560 22S980 58 1180 34S1390 8 1440 20V60Z"/></svg>
+  <h2 id="t-pat">Patrocinadores</h2>
+  <p class="sub">Respaldados por líderes de la industria</p>
+  <div class="nivel n0"><h3>Sede</h3><div><img src="img/logos/eafit.svg" alt="Universidad EAFIT" loading="lazy"></div></div>
+  <div class="par"><div class="nivel n1"><h3>Platino</h3><div><img src="img/logos/aimpoint.svg" alt="Aimpoint Digital" loading="lazy"><img src="img/logos/factored.svg" alt="Factored" loading="lazy"></div></div><div class="nivel n1"><h3>Oro +</h3><div><img src="img/logos/interledger.svg" alt="Interledger Foundation" loading="lazy"></div></div></div>
+  <div class="par"><div class="nivel n2"><h3>Oro</h3><div><img src="img/logos/epam.svg" alt="EPAM" loading="lazy"><img src="img/logos/nequi.svg" alt="Nequi" loading="lazy"><img src="img/logos/loka.svg" alt="Loka" loading="lazy"></div></div><div class="nivel n2"><h3>Plata +</h3><div><img src="img/logos/lovelytics.svg" alt="Lovelytics" loading="lazy"></div></div></div>
+  <div class="nivel n3"><h3>Plata</h3><div><img src="img/logos/genlogs.svg" alt="GenLogs" loading="lazy"><img src="img/logos/provectus.svg" alt="Provectus" loading="lazy"><img src="img/logos/LOL.svg" alt="Licencias OnLine" loading="lazy"><img src="img/logos/slalom.svg" alt="Slalom" loading="lazy"></div></div>
+  <div class="nivel n4"><h3>Media</h3><div><img src="img/logos/guapacho.webp" alt="Guapacho.com" loading="lazy"><img src="img/logos/enter-co.svg" alt="ENTER.CO" loading="lazy"></div></div>
+  <a class="btn oscuro" href="mailto:sponsors@pycon.co?subject=Patrocinio%20PyCon%20Colombia%202027">Ser patrocinador</a>
+  <svg class="ola abajo" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60V34C180 4 330 2 560 22S980 58 1180 34S1390 8 1440 20V60Z"/></svg>
+</section>
+
+<div class="escena tres">
+  <section class="after halo" aria-labelledby="t-aft">
+    <h2 id="t-aft">After movie 2026</h2>
+    <p class="sub">Revive la magia de nuestro encuentro anterior.</p>
+    <!-- Cuando exista el video: data-video="ID_DE_YOUTUBE" -->
+    <div class="video" data-video=""><img src="img/fotos/after-movie.webp" alt="Asistentes de PyCon Colombia sonríen con sus escarapelas" width="1600" height="900" loading="lazy"><button type="button" aria-label="Ver el after movie 2026"><svg viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="48" fill="#FFC629"/><path d="M39 30.5v35a2.5 2.5 0 0 0 3.8 2.1l28-17.5a2.5 2.5 0 0 0 0-4.2l-28-17.5a2.5 2.5 0 0 0-3.8 2.1Z" fill="#0B1036"/></svg></button></div>
+  </section>
+
+  <div class="cabeza">
+    <div class="arte" aria-hidden="true">
+    <div class="capa" style="--x:196;--y:2665;--w:1688;--h:2389"><img src="img/arte/suelo-3.svg" alt="" width="1688" height="2389" loading="lazy" decoding="async"></div>
+    <div class="capa" style="--x:46;--y:3571;--w:1836;--h:324" data-p="-0.05"><img src="img/arte/plantas-selva-5.svg" alt="" width="1836" height="324" loading="lazy" decoding="async"></div>
+    <div class="capa" style="--x:33;--y:4057;--w:1837;--h:357" data-p="-0.07"><img src="img/arte/plantas-claro.svg" alt="" width="1837" height="357" loading="lazy" decoding="async"></div>
+    <div class="capa" style="--x:763;--y:1516;--w:643;--h:2948" data-p="-0.1"><img src="img/arte/mariposas-morpho.svg" alt="" width="643" height="2948" loading="lazy" decoding="async"></div>
+    <div class="capa luces" style="--x:255;--y:1787;--w:1407;--h:3001" data-p="0.06"><img src="img/arte/luciernagas.svg" alt="" width="1407" height="3001" loading="lazy" decoding="async"></div>
+    <div class="capa" style="--x:177.89;--y:884.53;--w:1644;--h:3645"><img src="img/arte/serpiente.webp" alt="" width="1644" height="3645" loading="lazy" decoding="async"></div>
+    </div>
+  </div>
+
+  <section class="boletin" id="boletin" aria-labelledby="t-bol">
+    <h2 id="t-bol">¿Quieres saber más?</h2>
+    <p class="intro">Suscríbete al boletín de PyCon Colombia y entérate de eventos, ponentes y formas de participar.</p>
+    <!-- Poner en action la dirección del servicio de correo para activarlo -->
+    <form novalidate><label class="oculto" for="correo">Tu correo electrónico</label><input id="correo" name="correo" type="email" autocomplete="email" placeholder="Tu correo electrónico" required aria-describedby="estado"><button class="btn">Suscribirme al boletín</button><p id="estado" role="status"></p></form>
+  </section>
+</div>
+
+</main>
+
+<footer>
+  <div class="sobre"><h2>PyCon Colombia 2027</h2><p>Conferencia sin ánimo de lucro organizada por la comunidad Python de Colombia.</p><button class="calmar" type="button" aria-pressed="false">Pausar animaciones</button></div>
+  <div><h3>Ediciones anteriores</h3><a href="https://2026.pycon.co/">2026</a><a href="https://2025.pycon.co/">2025</a><a href="https://2024.pycon.co/">2024</a><a href="https://2023.pycon.co/">2023</a></div>
+  <div><h3>Enlaces</h3><a href="https://2026.pycon.co/code-of-conduct/">Código de conducta</a><a href="#patrocinadores">Patrocinadores</a><a href="mailto:Hello@pycon.co">Hello@pycon.co</a></div>
+  <div><h3>Síguenos</h3><a href="https://www.instagram.com/pyconcolombia/">Instagram</a><a href="https://www.linkedin.com/company/pycon-colombia/">LinkedIn</a><a href="https://www.youtube.com/pyconcolombia">YouTube</a><a href="https://x.com/pyconcolombia">X</a></div>
+</footer>
+
+<dialog class="menu" aria-label="Menú"><button class="btn linea chico cerrar" type="button">Cerrar</button><nav aria-label="Menú"><a href="#dias">Agenda</a><a href="#oradores">Oradores</a><a href="#sede">Sede</a><a href="#becas">Becas</a><a href="#boletin">Boletín</a></nav><a class="btn" href="#entradas">Entradas</a></dialog>
+<p class="aviso" role="status"></p>
+</body>
+</html>
