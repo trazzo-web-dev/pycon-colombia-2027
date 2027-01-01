@@ -31,8 +31,107 @@ if (raiz.classList.contains('entrada')) {
   });
 }
 
+/* ---- Colibríes y mariposas a lo largo del recorrido ----
+   Cada uno: [tipo, x, y, x en celular, y en celular, ancho]. Las posiciones son % de la sección.
+   Van detrás del contenido: nunca tapan textos ni botones. */
+const AVE = '<span class="vuelo"><img src="img/arte/colibri-alas.svg" alt=""><img src="img/arte/colibri-cuerpo.svg" alt=""></span>';
+const MARIPOSA = '<span class="vuelo"><i class="ala"></i><i class="ala"></i><i class="cuerpo"></i><i class="polvo" style="--i:0"></i><i class="polvo" style="--i:1"></i><i class="polvo" style="--i:2"></i></span>';
+const habitantes = {
+  '.portada': [['m', 70, 62, 84, 17, 42], ['m', 27, 58, 6, 66, 36], ['m', 84, 30, 64, 84, 30]],
+  '.que': [['m', 11, 22, 4, -5, 50], ['m', 86, 48, 88, 101, 38], ['m', 7, 74, 40, 102, 32]],
+  '.temas': [['m', 90, 74, 78, 72, 46], ['m', 14, 80, 14, 80, 34]],
+  '.fija': [['m', 8, 30, 1, 22, 46], ['m', 91, 22, 88, 30, 36], ['m', 88, 80, 84, 95, 50], ['m', 13, 78, 3, 84, 32]],
+  '.speakers': [['m', 12, 34, 8, 9, 48], ['m', 85, 30, 86, 53, 36], ['m', 73, 88, 82, 90, 34]],
+  '.sede': [['c', 84, 18, 72, 3, 122], ['m', 9, 62, 10, 13, 52], ['m', 90, 84, 84, 99, 36]],
+  '.compra': [['m', 8, 28, 5, 5, 40], ['m', 89, 46, 82, 3, 52], ['m', 11, 84, 12, 95, 34]],
+  '.patrocinadores': [['m', 11, 24, 6, 2, 48], ['m', 87, 36, 88, 23.5, 40], ['m', 14, 76, 6, 60, 36], ['m', 84, 82, 84, 93, 50]],
+  '.after': [['c', 7, 46, 6, 5, 130], ['m', 87, 34, 80, 7, 50], ['m', 90, 80, 80, 104, 36]],
+  '.boletin': [['c', 78, 8, 68, -16, 104], ['m', 17, 20, 8, -6, 52], ['m', 27, 70, 12, 97, 34], ['m', 88, 74, 84, 95, 40]],
+};
+for (const donde in habitantes) {
+  const grupo = document.createElement('div');
+  grupo.className = 'bichos';
+  grupo.setAttribute('aria-hidden', 'true');
+  grupo.innerHTML = habitantes[donde].map(([tipo, x, y, mx, my, t], i) =>
+    `<div class="vivo ${tipo === 'c' ? 'colibri' : 'mariposa'}" style="--a:${x}%;--b:${y}%;--ma:${mx}%;--mb:${my}%;--t:${t}px;--d:-${(i * 1.3).toFixed(1)}s"${donde === '.fija' ? '' : ` data-p="${i % 2 ? .05 : -.06}"`}>${tipo === 'c' ? AVE : MARIPOSA}</div>`).join('');
+  $(donde).prepend(grupo);
+}
+
+/* Las mariposas se asustan y se alejan; el colibrí se acerca a curiosear y mira al mouse. */
+const vivos = $$('.vivo').map((el, i) => ({
+  el, i, ave: el.classList.contains('colibri'), vuelo: $('.vuelo', el),
+  alas: el.classList.contains('colibri') ? [$('img', el)] : $$('.ala', el),
+  x: 0, y: 0, vx: 0, vy: 0, fase: i * 1.7, susto: 0, lado: 1, mira: 1, cerca: false,
+}));
+const raton = { x: 0, y: 0, hay: false };
+addEventListener('pointermove', e => { raton.hay = e.pointerType === 'mouse'; raton.x = e.clientX; raton.y = e.clientY; }, { passive: true });
+raiz.addEventListener('pointerleave', () => { raton.hay = false; });
+let volando = 0, antes = 0;
+const visor = new IntersectionObserver(es => {
+  for (const e of es) vivos.find(v => v.el === e.target).cerca = e.isIntersecting;
+  volar();
+}, { rootMargin: '120px' });
+vivos.forEach(v => visor.observe(v.el));
+function volar() {
+  if (volando || calma() || !vivos.some(v => v.cerca)) return;
+  antes = performance.now();
+  volando = requestAnimationFrame(aletear);
+}
+function aletear(ahora) {
+  volando = 0;
+  if (calma()) return;
+  const dt = Math.min(.05, Math.max(0, (ahora - antes) / 1000)), s = ahora / 1000;
+  antes = ahora;
+  const activos = vivos.filter(v => v.cerca);
+  if (!activos.length) return;
+  for (const v of activos) v.r = v.el.getBoundingClientRect(); // primero leer, después escribir
+  for (const v of activos) {
+    const k = v.i * 2.4, amplio = v.ave ? 12 : 30;
+    // Paseo propio, distinto para cada uno
+    let mx = (Math.sin(s * .55 + k) + .5 * Math.sin(s * 1.37 + k * 2)) * amplio;
+    let my = (Math.cos(s * .7 + k) + .5 * Math.sin(s * 1.9 + k)) * amplio * .7;
+    const cx = v.r.left + v.r.width / 2, cy = v.r.top + v.r.height / 2;
+    let quiereSusto = 0;
+    v.mira = 1;
+    if (raton.hay) {
+      const dx = raton.x - cx - v.x, dy = raton.y - cy - v.y, d = Math.hypot(dx, dy) || 1;
+      if (v.ave) {
+        const hx = raton.x - cx, hy = raton.y - cy, h = Math.hypot(hx, hy) || 1;
+        if (h < 420) {
+          const paso = Math.min(150, Math.max(0, h - 110)) * (1 - h / 420) * 1.9;
+          mx += hx / h * paso; my += hy / h * paso;
+          v.mira = dx < -12 ? -1 : dx > 12 ? 1 : v.lado;
+        }
+        if (d < 95) { const f = (1 - d / 95) * 2600; v.vx -= dx / d * f * dt; v.vy -= dy / d * f * dt; quiereSusto = 1; }
+      } else if (d < 190) {
+        const f = (1 - d / 190) * 2100;
+        v.vx -= dx / d * f * dt; v.vy -= (dy / d * f + 260) * dt;
+        quiereSusto = 1;
+      }
+    }
+    v.susto += (quiereSusto - v.susto) * Math.min(1, dt * (quiereSusto ? 12 : 1.3));
+    const tira = v.ave ? 16 : 7, freno = v.ave ? 5.5 : 3.4;
+    v.vx += ((mx - v.x) * tira - v.vx * freno) * dt;
+    v.vy += ((my - v.y) * tira - v.vy * freno) * dt;
+    v.x += v.vx * dt; v.y += v.vy * dt;
+    v.lado += (v.mira - v.lado) * Math.min(1, dt * 9);
+    v.fase += dt * (v.ave ? 44 : 6.5 + v.susto * 17 + (v.i % 3));
+    if (v.ave) {
+      v.vuelo.style.transform = `translate(${v.x.toFixed(1)}px,${v.y.toFixed(1)}px) scaleX(${v.lado.toFixed(3)}) rotate(${Math.max(-16, Math.min(16, v.vy * .05)).toFixed(1)}deg)`;
+      v.alas[0].style.transform = `rotate(${(Math.sin(v.fase) * 13).toFixed(1)}deg) scaleY(${(.8 + .2 * Math.cos(v.fase)).toFixed(2)})`;
+    } else {
+      const giro = (v.i % 2 ? 16 : -16) + Math.max(-38, Math.min(38, v.vx * .22));
+      const abre = (.46 + .54 * Math.abs(Math.cos(v.fase / 2))).toFixed(2);
+      v.vuelo.style.transform = `translate(${v.x.toFixed(1)}px,${v.y.toFixed(1)}px) rotate(${giro.toFixed(1)}deg) scale(${(1 + v.susto * .12).toFixed(2)})`;
+      v.alas[0].style.transform = `scaleX(${abre})`;
+      v.alas[1].style.transform = `scaleX(-${abre})`;
+    }
+  }
+  volando = requestAnimationFrame(aletear);
+}
+
 /* ---- Parallax ---- */
-const capas = $$('.capa[data-p]').map(el => ({ el, p: +el.dataset.p, portada: !!el.closest('.uno') }));
+const capas = $$('[data-p]').map(el => ({ el, p: +el.dataset.p, portada: !!el.closest('.uno') }));
 function medir() {
   for (const c of capas) {
     const t = c.el.style.translate;
@@ -152,6 +251,6 @@ const rotular = () => calmar.setAttribute('aria-pressed', calma());
 calmar.addEventListener('click', () => {
   raiz.classList.toggle('calma');
   try { localStorage.setItem('pycon-calma', calma() ? '1' : '0'); } catch {}
-  rotular(); pintar();
+  rotular(); pintar(); volar();
 });
 rotular();

@@ -56,19 +56,30 @@ h3{font-size:23px;line-height:1.15}
 .cielo{position:absolute;inset:0 0 auto;height:calc(900*var(--u));background:linear-gradient(#080B2B,#1B2068 38%,#5A2C86 70%,#C63F87 90%,#FF8A4C)}
 .velo{position:absolute;inset:0 0 auto;height:calc(700*var(--u));background:linear-gradient(rgba(0,0,0,.92),rgba(0,0,0,0))}
 .noche{position:absolute;inset:0 0 auto;height:calc(2200*var(--u));background:#050720;opacity:0}
-.solo-movil{display:none}
 .guayacan{scale:.62;transform-origin:50% 100%;margin-top:calc(-90*var(--u))}
 .uno .colibri{scale:.5}
-.dos .colibri{scale:.55}
 .tres{--cx:975}
 .tres img[src*=suelo]{transform:scaleX(1.15)}
-@keyframes flota{50%{transform:translateY(-10px) rotate(-1.5deg)}}
 @keyframes nube{to{transform:translateX(26px)}}
 @keyframes brillo{50%{opacity:.55}}
-.colibri img{animation:flota 5s ease-in-out infinite}
 .nube img{animation:nube 22s ease-in-out infinite alternate}
 .nube.b img{animation-direction:alternate-reverse;animation-duration:28s}
 .luces img{animation:brillo 6s ease-in-out infinite}
+
+/* ---------- Colibríes y mariposas: lo único que reacciona al mouse ---------- */
+.bichos{position:absolute;z-index:-1;inset:0;pointer-events:none}
+.bichos .vivo{position:absolute;left:var(--a);top:var(--b);width:var(--t)}
+.bichos .colibri{aspect-ratio:219/199}
+.mariposa{aspect-ratio:120/80}
+.vuelo{position:absolute;inset:0;display:block}
+.colibri .vuelo img{position:absolute;inset:0;width:100%;height:100%}
+.colibri img:first-child{transform-origin:51.6% 42%}
+.mariposa .vuelo::before{content:"";position:absolute;inset:-75% -35%;background:radial-gradient(closest-side,rgba(255,214,94,.62),rgba(255,183,41,.24) 45%,rgba(255,183,41,0));animation:brillo 3.4s ease-in-out infinite;animation-delay:var(--d)}
+.ala{position:absolute;top:0;left:50%;width:50%;height:100%;background:url(img/arte/mariposa-ala.svg) 0/100% 100%;transform-origin:0 50%}
+.ala+.ala{transform:scaleX(-1)}
+.cuerpo{position:absolute;left:48%;top:36%;width:4%;height:44%;border-radius:9px;background:#5A2A05}
+.polvo{position:absolute;left:50%;top:70%;width:3px;height:3px;border-radius:50%;background:#FFF0B0;box-shadow:0 0 7px 2px rgba(255,205,74,.85);opacity:0;animation:polvo 3.2s linear infinite;animation-delay:calc(var(--d) + var(--i)*1.05s)}
+@keyframes polvo{15%{opacity:1}100%{opacity:0;transform:translate(calc((var(--i) - 1)*15px),46px) scale(.3)}}
 
 /* ---------- Entrada: luna y luego interfaz ---------- */
 .entrada .ui{opacity:0;pointer-events:none}
@@ -99,8 +110,12 @@ h3{font-size:23px;line-height:1.15}
 .fecha{margin-top:22px;font-size:19px;font-weight:500;line-height:1.5}
 .acciones{margin-top:18px;display:flex;gap:12px}
 
-.que{width:var(--ancho);margin:0 auto;padding:49px 52px 46px;text-align:center}
-.que h2{max-width:590px;margin:0 auto}
+.portada,.que,.sede,.patrocinadores,.boletin{position:relative}
+.que{text-align:center}
+.que h2{max-width:590px;margin:0 auto;padding:0 20px}
+.que h2,.dos h2,.dos h3,.dos .sub,.tres h2,.tres .sub{text-shadow:0 2px 18px rgba(5,10,40,.6)}
+.que .caja{width:var(--ancho);margin:28px auto 0;padding:38px 52px 46px}
+.que .intro{margin-top:0}
 .cuenta{max-width:459px;margin:30px auto 0}
 .cuenta p{color:var(--guayacan);font-weight:600}
 .cuenta div{display:grid;grid-template-columns:repeat(4,1fr);margin-top:10px;font-size:15px}
@@ -162,21 +177,23 @@ h3{font-size:23px;line-height:1.15}
 .speakers{padding-top:156px;text-align:center}
 .speakers.halo::before{top:23px}
 .sede{padding-top:123px}
-.sede .caja{width:var(--ancho);margin:44px auto 0;padding:23px;display:grid;grid-template-columns:1fr 426px;gap:44px;align-items:center}
+.lugar{text-align:center;margin-top:12px}
+.sede .caja{width:var(--ancho);margin:28px auto 0;padding:23px;display:grid;grid-template-columns:1fr 426px;gap:44px;align-items:center}
 .sede .caja>div:first-child{padding-left:23px}
-.sede h3+p{margin-top:11px}
 .sede .btn{margin-top:23px}
 .mapa{border-radius:16px;overflow:hidden;height:295px}
 .mapa svg{width:100%;height:100%}
 .compra{padding:123px 0 156px}
 .compra .sub{color:var(--guayacan);font-weight:600}
 .rejilla{width:var(--ancho);margin:44px auto 0;display:grid;grid-template-columns:1fr 295px;gap:20px}
+.bloque{display:flex;flex-direction:column;gap:13px}
+.bloque .caja{flex:1}
 .rejilla .caja{padding:23px 26px}
-.rejilla .caja>p{margin:8px 0 13px;font-size:16px;line-height:1.45}
-.rejilla .general{grid-row:span 2;padding:30px 33px;display:flex;align-items:center;gap:26px}
-.general>div{flex:0 0 238px}
-.tipo{font-weight:500}
-.general h3{font-size:34px;line-height:1.05;color:var(--guayacan);margin:8px 0 10px}
+.rejilla .caja>p{margin:0 0 13px;font-size:16px;line-height:1.45}
+.rejilla .general{grid-row:span 2}
+.general .caja{padding:30px 33px;display:flex;align-items:center;gap:26px}
+.general .caja>div{flex:0 0 238px}
+.precio{font:400 34px/1.05 var(--titulo);color:var(--guayacan);margin-bottom:10px;text-wrap:balance}
 .general .btn{margin-top:18px;padding:0 21px}
 
 /* ---------- Patrocinadores ---------- */
@@ -199,7 +216,7 @@ h3{font-size:23px;line-height:1.15}
 .video button:focus-visible{outline-offset:-8px}
 .video button svg{width:79px;transition:scale .25s}
 .video button:hover svg{scale:1.08}
-.cabeza{position:relative;z-index:-1;height:calc(560*var(--u))}
+.cabeza{position:relative;z-index:-2;height:calc(560*var(--u))}
 .boletin{padding:0 20px 90px;text-align:center}
 .boletin form{display:flex;flex-wrap:wrap;gap:11px;justify-content:center;margin-top:26px}
 .boletin input{width:312px;max-width:100%;height:47px;padding:0 23px;border:0;border-radius:99px;background:var(--hueso);color:var(--noche)}
@@ -229,8 +246,8 @@ footer a{display:block;line-height:26px;text-decoration:none}
 @media (max-width:1100px){
   .sede .caja{grid-template-columns:1fr 1fr}
   .rejilla{grid-template-columns:1fr 300px}
-  .general.caja{flex-direction:column;align-items:flex-start;justify-content:center;gap:8px}
-  .general>div{flex:none}
+  .general .caja{flex-direction:column;align-items:flex-start;justify-content:center;gap:8px}
+  .general .caja>div{flex:none}
   .persona{gap:40px}
 }
 @media (max-width:900px){
@@ -247,7 +264,6 @@ footer a{display:block;line-height:26px;text-decoration:none}
   h3{font-size:22px}
   .sub{font-size:16px;line-height:1.45}
   .guayacan{margin:calc(-270*var(--u)) 0 0 calc(-90*var(--u))}
-  .solo-movil{display:block;margin:20px 0 0 -40px}
   .nav{padding:0 16px;gap:10px}
   .marca svg{width:112px}
   .nav .btn{min-height:44px;padding:0 20px}
@@ -256,7 +272,7 @@ footer a{display:block;line-height:26px;text-decoration:none}
   .fecha{margin-top:26px;font-size:18px;line-height:27px}
   .fecha span{display:block}.fecha .punto{display:none}
   .acciones{margin-top:22px;flex-direction:column;align-items:center}
-  .que{padding:36px 22px 24px}
+  .que .caja{margin-top:22px;padding:26px 22px 24px}
   .cuenta b{font-size:32px}.cuenta div{font-size:15px}
   .dias{flex-direction:column;gap:12px}
   .temas{padding:64px 0 110px}
@@ -267,10 +283,11 @@ footer a{display:block;line-height:26px;text-decoration:none}
   .sede,.compra{padding-top:110px}
   .compra{padding-bottom:130px}
   .sede .caja,.rejilla{grid-template-columns:1fr;margin-top:28px;gap:18px}
-  .sede .caja{padding:14px;gap:22px}
+  .sede .caja{padding:14px;gap:22px;margin-top:22px}
+  .bichos .vivo{left:var(--ma);top:var(--mb);width:calc(var(--t)*.8)}
   .sede .caja>div:first-child{padding:20px 12px 0}
   .mapa{height:210px}
-  .rejilla .caja,.rejilla .general{padding:24px 22px}
+  .rejilla .caja{padding:24px 22px}
   .rejilla .general{grid-row:auto}
   .patrocinadores{padding:40px 0 50px}
   .par{display:block}
@@ -307,7 +324,7 @@ footer a{display:block;line-height:26px;text-decoration:none}
 /* ---------- Menos movimiento (sistema o botón del pie) ---------- */
 .calma{scroll-behavior:auto}
 .calma .capa{translate:none!important}
-.calma .capa img,.calma .cinta.gira ul{animation:none}
+.calma .mariposa *,.calma .mariposa .vuelo::before,.calma .capa img,.calma .cinta.gira ul{animation:none}
 .calma .cinta{mask-image:none}
 .calma .cinta ul{flex:1;flex-wrap:wrap;justify-content:center;padding:0 24px}
 .calma .cinta ul[aria-hidden]{display:none}
